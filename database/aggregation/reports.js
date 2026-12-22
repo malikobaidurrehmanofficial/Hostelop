@@ -1,0 +1,4 @@
+const rooms=db.getSiblingDB('hostel_management').rooms;
+printjson(rooms.aggregate([{$match:{$expr:{$lt:['$occupiedBeds','$capacity']}}},{$addFields:{availableBeds:{$subtract:['$capacity','$occupiedBeds']}}},{$sort:{monthlyFee:1}},{$facet:{rooms:[{$skip:0},{$limit:20}],count:[{$count:'total'}]}}]).toArray());
+printjson(rooms.aggregate([{$group:{_id:'$roomType.code',capacity:{$sum:'$capacity'},occupied:{$sum:'$occupiedBeds'},averageFee:{$avg:'$monthlyFee'},minimumFee:{$min:'$monthlyFee'},maximumFee:{$max:'$monthlyFee'}}},{$project:{_id:0,roomType:'$_id',capacity:1,occupied:1,averageFee:1,minimumFee:1,maximumFee:1}}]).toArray());
+printjson(db.getSiblingDB('hostel_management').payments.aggregate([{$group:{_id:{$dateToString:{format:'%Y-%m',date:'$paidAt'}},total:{$sum:'$amount'},average:{$avg:'$amount'}}},{$sort:{_id:1}}]).toArray());

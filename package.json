@@ -1,0 +1,31 @@
+{
+  "name": "smart-hostel-management-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 1 monorepo foundation for the Smart Hostel Management System",
+  "scripts": {
+    "start:backend": "node backend/server.js",
+    "db:init": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/initialization/init.js",
+    "db:validators": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/schemas/validators.js",
+    "db:validators:all": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/schemas/validators.js && mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/schemas/all_validators.js",
+    "db:indexes": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/indexes/indexes.js",
+    "db:seed": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/seed/demo_seed.js",
+    "db:setup": "npm run db:init && npm run db:validators:all && npm run db:indexes",
+    "db:seed:demo": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/seed/demo_seed.js",
+    "db:verify": "mongosh \"mongodb://localhost:27018/hostel_management?replicaSet=rs0\" --file database/integrity/verify.js",
+    "db:transactions": "node database/transactions.js"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.10.1"
+  }
+}

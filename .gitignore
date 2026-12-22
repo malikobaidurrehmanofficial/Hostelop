@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+logs/
+*.log
+.local-mongodb/
+backups/
+ADS-before-cleanup.zip
+.DS_Store

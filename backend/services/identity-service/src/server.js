@@ -52,10 +52,17 @@ function duplicateError(error) {
   return error;
 }
 
+function validateNewPassword(value) {
+  if (typeof value !== 'string' || value.length < 8 || value.length > 128) throw inputError('Password must contain 8-128 characters');
+  return value;
+}
+
 createApp({
   name: 'identity-service', port: Number(process.env.IDENTITY_PORT || 3001), dbName: 'identity_db', publicPaths: ['/auth/login', '/auth/register'],
   configure: async ({ app, db, client, authenticate, authorize, id, tokenFor }) => {
     const users = () => db.collection('users'); const students = () => db.collection('students'); const staff = () => db.collection('staff');
+    app.patch('/auth/password', authenticate, async (req, res, next) => { try { if (!req.body.currentPassword) throw inputError('Current password is required'); const newPassword = validateNewPassword(req.body.newPassword); const user = await users().findOne({ _id: id(req.user.sub), active: { $ne: false } }); if (!user || !(await bcrypt.compare(req.body.currentPassword, user.passwordHash))) return res.status(401).json({ error: 'Current password is incorrect' }); await users().updateOne({ _id: user._id }, { $set: { passwordHash: await bcrypt.hash(newPassword, 12), passwordChangedAt: new Date(), updatedAt: new Date() } }); res.json({ message: 'Password changed successfully' }); } catch (e) { next(e); } });
+    app.post('/students/:id/reset-password', authenticate, authorize('admin'), async (req, res, next) => { try { const newPassword = validateNewPassword(req.body.newPassword); const result = await users().updateOne({ _id: id(req.params.id), role: 'student' }, { $set: { passwordHash: await bcrypt.hash(newPassword, 12), passwordChangedAt: new Date(), updatedAt: new Date() } }); if (!result.matchedCount) return res.status(404).json({ error: 'Student account not found' }); res.json({ message: 'Student password reset successfully' }); } catch (e) { next(e); } });
     app.post('/auth/register', async (req, res, next) => {
       try {
         const data = validateStudentPayload(req.body);

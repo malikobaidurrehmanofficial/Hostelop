@@ -55,6 +55,8 @@ Demonstrated patterns include embedded documents, references, one-to-one and one
 
 Student creation validates email format, password length, name, department, semester range 1–12, registration-number format and phone format. Email, registration number and phone are normalized and protected by unique MongoDB indexes. User/profile creation runs in one transaction, so duplicate or invalid requests do not leave orphan users.
 
+Every created student is also a real login account using the password entered by the administrator. Any authenticated user can use `Change password` in the application header. An administrator can use `Reset password` beside a student in the student directory. This local project has no email service, so forgotten passwords must be reset by an administrator rather than through an unverified public reset form.
+
 ## ADS demonstrations
 
 ```powershell

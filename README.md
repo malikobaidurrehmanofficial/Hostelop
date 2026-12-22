@@ -53,6 +53,8 @@ Validators are in `database/schemas/`; indexes are in `database/indexes/`; CRUD/
 
 Demonstrated patterns include embedded documents, references, one-to-one and one-to-many relationships, denormalized snapshots, schema validation/versioning, Bucket, Computed, Subset, Polymorphic and Extended Reference patterns. Payment writes update `payments`, `bills` and `paymentBuckets` in one transaction. Payments are admin-only.
 
+Student creation validates email format, password length, name, department, semester range 1–12, registration-number format and phone format. Email, registration number and phone are normalized and protected by unique MongoDB indexes. User/profile creation runs in one transaction, so duplicate or invalid requests do not leave orphan users.
+
 ## ADS demonstrations
 
 ```powershell

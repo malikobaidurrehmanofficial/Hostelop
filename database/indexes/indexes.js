@@ -1,6 +1,7 @@
 const d = db.getSiblingDB('hostel_management');
 d.users.createIndex({ email: 1 }, { unique: true, name: 'uq_users_email' });
 d.students.createIndex({ registrationNumber: 1 }, { unique: true, name: 'uq_students_registration' });
+d.students.createIndex({ phone: 1 }, { unique: true, name: 'uq_students_phone' });
 d.rooms.createIndex({ roomNumber: 1 }, { unique: true, name: 'uq_rooms_number' });
 d.allocations.createIndex({ studentId: 1, status: 1 }, { unique: true, partialFilterExpression: { status: 'active' }, name: 'uq_active_student_allocation' });
 d.rooms.createIndex({ 'roomType.code': 1, capacity: 1, occupiedBeds: 1 }, { name: 'idx_room_availability' });
